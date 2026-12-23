@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Schwarze Sau Kasse</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#c4122f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Schwarze Sau"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171113);--ink:light-dark(#171113,#fbf3f1);--dim:light-dark(#695c5f,#b9a9ab);--line:light-dark(#e5dbd9,#3d3033);--soft:light-dark(#f7efed,#251b1e);--red:light-dark(#c4122f,#ff7385);--hero:light-dark(#c4122f,#8d0f25);--gold:#ffc83a;--t:'Barlow Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2{font-family:var(--t);font-weight:800;line-height:1.05;margin:0}h2{font-size:32px;margin-bottom:14px}p{margin:0 0 14px}
+.w{max-width:1000px;margin:auto;padding:28px 18px}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}input{font-size:16px;width:100%}select{font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.go{background:var(--gold);border-color:var(--gold);color:#171113}.txt{border:0;background:none;text-decoration:underline;padding:8px 4px}
+.neg{color:var(--red)}.num{font-family:var(--t);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.dim{color:var(--dim)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+body.ro .edit{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#hero{background:var(--hero);color:#fff;overflow:hidden}
+#hero .w{padding-block:18px 20px;position:relative}
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px}#top h1{font-size:26px}
+#hero select{background:transparent;border-color:#fff8;color:#fff}#hero option{color:#171113;background:#fff}
+#mid{display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,28vw,210px);gap:12px;align-items:center;margin-top:10px}
+#card{width:100%;transform:rotate(7deg);display:block}
+#sum{font-size:clamp(46px,14vw,104px);line-height:1}#who{font-size:18px;font-weight:600}
+#say{margin:6px 0 0}#pick{margin-top:12px}#pick button{background:#fff;color:#171113;border:0}
+#chart{display:block;width:100%;height:150px;margin-top:8px}
+#facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}#facts dt{font-size:13px}#facts dd{margin:0;font-size:24px;line-height:1.15}
+@media(max-width:520px){#facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header id="hero"><div class="w">
+ <div id="top"><h1>Schwarze Sau Kasse</h1><select id="year" aria-label="Jahr"></select></div>
+ <div id="mid"><div><div id="who">Jahresbilanz</div><div id="sum" class="num">0,00&nbsp;€</div><p id="say" role="status">Lade eure Abende …</p><div id="pick" class="row"></div></div>
+ <svg id="card" viewBox="0 0 200 280" role="img" aria-label="Spielkarte: die schwarze Sau als Pik-Dame">
+  <g id="card-g"><rect x="8" y="9" width="190" height="270" rx="16" fill="#0003"/><rect x="2" y="2" width="190" height="270" rx="16" fill="#fff"/><rect x="34" y="20" width="126" height="234" rx="6" fill="#f8e9e4"/>
+  <defs><g id="cn"><text x="10" y="34" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="32" fill="#171113">D</text><path d="M18 40c4 7 10 9 10 15 0 5-6 6-8 2 0 4 1 6 3 8H13c2-2 3-4 3-8-2 4-8 3-8-2 0-6 6-8 10-15z" fill="#171113"/></g></defs>
+  <use href="#cn"/><use href="#cn" transform="rotate(180 97 137)"/>
+  <path d="M34 254c2-48 26-68 63-68s61 20 63 68z" fill="#c4122f"/><path d="M97 186c30 0 52 13 60 44l-60 24z" fill="#9b0d25"/><path d="M66 190l31 26 31-26-9 38-22-10-22 10z" fill="#ffc83a"/>
+  <path d="M50 118C32 100 34 80 42 70c18 4 32 14 38 30zM144 118c18-18 16-38 8-48-18 4-32 14-38 30z" fill="#171113"/><path d="M52 104c-8-8-9-17-7-24 9 4 16 10 20 18zM142 104c8-8 9-17 7-24-9 4-16 10-20 18z" fill="#e58a94"/>
+  <ellipse cx="97" cy="144" rx="55" ry="54" fill="#171113"/><path d="M97 90c34 0 55 24 55 54s-22 54-55 54c26-14 36-34 36-54s-10-42-36-54z" fill="#000"/><path d="M52 128c6-18 20-28 38-30" fill="none" stroke="#5b4a4e" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="76" cy="133" rx="9" ry="10" fill="#fff"/><ellipse cx="118" cy="133" rx="9" ry="10" fill="#fff"/><circle cx="79" cy="135" r="5"/><circle cx="121" cy="135" r="5"/><path d="M64 121l20 5M130 121l-20 5" stroke="#e58a94" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="97" cy="165" rx="25" ry="18" fill="#e58a94"/><path d="M97 147c14 0 25 8 25 18s-11 18-25 18c10-4 15-10 15-18s-5-14-15-18z" fill="#cf6d7a"/><ellipse cx="88" cy="165" rx="4" ry="7" fill="#171113"/><ellipse cx="106" cy="165" rx="4" ry="7" fill="#171113"/>
+  <path d="M64 95l-7-43 21 18 19-28 19 28 21-18-7 43c-20-9-46-9-66 0z" fill="#ffc83a"/><path d="M97 42l19 28 21-18-7 43c-9-4-20-6-33-6z" fill="#e8a414"/><circle cx="97" cy="42" r="5" fill="#c4122f"/><circle cx="57" cy="52" r="5" fill="#c4122f"/><circle cx="137" cy="52" r="5" fill="#c4122f"/></g>
+ </svg></div>
+ <svg id="chart" role="img" aria-label="Verlauf der Bilanz" hidden></svg>
+ <dl id="facts" hidden></dl>
+</div></header>
+
+<style>
+.rank{display:grid;grid-template-columns:minmax(76px,1fr) minmax(0,2.4fr) 92px;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 6px}
+.rank[aria-pressed=true]{background:var(--soft)}.rank .num{text-align:right;font-size:22px}
+.bar{height:22px;position:relative;background:linear-gradient(var(--dim),var(--dim)) center/1.5px 100% no-repeat}.bar i{position:absolute;inset-block:3px;background:var(--ink)}.bar i.n{background:var(--red)}
+.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pays{list-style:none;padding:0;margin:0 0 14px}.pays li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+</style>
+<main>
+<section id="v-bilanz" class="w">
+ <button id="new1" class="go edit" style="width:100%;margin-bottom:28px">Neuen Abend eintragen</button>
+ <h2>Rangliste</h2><div id="ranks"></div>
+ <div id="settle" hidden><details style="margin-top:22px"><summary style="cursor:pointer;font-weight:600;padding:10px 0">Erst am Jahresende abrechnen: Wer zahlt wem?</summary><ul id="ypays" class="pays"></ul></details><button id="copy">Stand als Text kopieren</button></div>
+</section>
+
+<style>
+.eve{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 6px;font-weight:400}
+.eve b{font-family:var(--t);font-size:23px;font-weight:800;display:block}.eve span{display:inline-block;margin-right:14px}
+.live{background:var(--gold);color:#171113;border-radius:6px;padding:1px 8px;font-size:14px;margin-left:8px;font-family:Barlow,sans-serif;font-weight:600}
+</style>
+<section id="v-abende" class="w" hidden>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><h2 style="margin:0">Spielabende</h2><button id="new2" class="go edit">Neuer Abend</button></div>
+ <div id="eves"></div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.chips i{font-style:normal;opacity:.7;margin-right:7px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}.f{margin-bottom:18px;max-width:420px}
+</style>
+<section id="v-neu" class="w" hidden>
+ <h2>Neuer Abend</h2>
+ <div class="f"><label for="date">Datum</label><input type="date" id="date"></div>
+ <div class="lab">Wer spielt mit?</div><p class="dim" style="margin-bottom:8px">In der Reihenfolge antippen, in der ihr reihum gebt.</p><div id="npl" class="chips"></div>
+ <form id="qadd" class="row f"><input id="qname" maxlength="24" placeholder="Name hinzufügen" aria-label="Name hinzufügen" autocomplete="off" style="flex:1"><button>Hinzufügen</button></form>
+ <div class="lab">Was wollt ihr eintragen?</div><div id="modes" class="chips" style="margin-bottom:8px"></div><p id="mhelp" class="dim"></p>
+ <div id="stake"><div class="f"><label for="eins">Einsatz pro Person in Euro</label><input id="eins" inputmode="decimal" autocomplete="off"></div>
+ <div class="lab">Wer gibt zuerst?</div><div id="first" class="chips"></div><p id="nw" class="dim"></p></div>
+ <div class="row"><button id="start" class="go">Los geht’s</button><button id="ncancel">Abbrechen</button></div>
+</section>
+
+<style>
+.ent{display:grid;grid-template-columns:minmax(0,1fr) 48px 92px 62px;gap:8px;align-items:center;margin-bottom:8px}.ent input{text-align:right;font-family:var(--t);font-size:22px;font-weight:600}.ent button{padding:6px}
+#pad{background:var(--soft);margin:0 -18px 26px;padding:20px 18px}#left{min-height:24px;font-weight:600}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line)}th{font-size:14px;max-width:84px;overflow:hidden;text-overflow:ellipsis}td{font-family:var(--t);font-size:20px;font-weight:600}td:first-child,th:first-child{text-align:left}td button{min-height:36px;min-width:40px;padding:2px 8px}
+tfoot td{font-weight:800;border-bottom:0;white-space:nowrap}.scroll{overflow-x:auto;margin-bottom:20px}
+.res{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:18px}.res .num{font-size:26px;line-height:1.1}
+#deal{background:var(--gold);color:#171113;margin:0 -18px;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}#deal b{font-family:var(--t);font-weight:800;font-size:34px;line-height:1.05;display:block;overflow-wrap:anywhere}#deal button{background:transparent;border-color:#1711138c;flex:none}
+#kpad{background:var(--soft);margin:0 -18px 26px;padding:16px 18px 20px}#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}#steps button{padding:6px 2px;font-size:15px}#steps button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cnt{display:grid;grid-template-columns:minmax(0,1fr) 50px 34px 50px 58px;gap:8px;align-items:center;margin-bottom:8px}.cnt button{min-height:50px;padding:4px;font-size:24px}.cnt button:last-child{font-size:15px}.cnt .num{font-size:32px;text-align:center}.cnt small{display:block;font-size:14px;min-height:20px}button:disabled{opacity:.35;cursor:default}
+.who{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:54px;margin-bottom:8px;text-align:left}.who[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.who .neg{color:inherit}.who .num{font-size:22px}
+#kleft{font-weight:600;min-height:24px;margin:12px 0}#stand{margin-bottom:26px}.res small{color:var(--dim);margin-left:10px}
+@media(max-width:480px){td{font-size:18px;padding-inline:4px}td button{padding:2px 6px}}
+</style>
+<section id="v-spiel" class="w" hidden>
+ <button id="back" class="txt">Alle Abende</button>
+ <h2 id="gt" style="margin-bottom:4px"></h2><p id="gs" class="dim"></p>
+ <div id="deal"><div>Geben muss<b id="dn"></b><span id="dx"></span></div><button id="dnext" class="edit">Geber weiter</button></div>
+ <div id="kpad" class="edit"><div id="steps"></div><h2 id="kt" style="font-size:25px"></h2><div id="kin"></div><p id="kleft" role="status"></p><div class="row"><button id="ksave" class="go"></button><button id="kcancel">Abbrechen</button><button id="kdel">Eintrag löschen</button></div></div>
+ <div id="stand"></div>
+ <form id="pad" class="edit"><h2 id="pt" style="font-size:25px"></h2><div id="ents"></div>
+  <p id="left" role="status"></p><div class="row"><button id="save" class="go"></button></div></form>
+ <div id="gres"></div><div id="gtab" class="scroll"></div>
+ <div class="row edit"><button id="fin" class="go">Abend abschließen</button><button id="reopen">Bearbeiten</button><button id="gdel">Abend löschen</button></div>
+</section>
+
+<style>.pl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}.pl b{flex:1 1 130px;font-size:19px}</style>
+<section id="v-spieler" class="w" hidden>
+ <h2>Spieler</h2>
+ <form id="padd" class="edit f"><label for="pname" id="plab">Neuer Name</label><div class="row" style="flex-wrap:nowrap"><input id="pname" maxlength="24" autocomplete="off"><button class="go" id="pbtn">Hinzufügen</button></div><button type="button" id="prc" class="txt" hidden>Abbrechen</button></form>
+ <div id="pls"></div>
+</section>
+
+<style>.vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:26px}.vals label{min-height:24px}#v-werte h3{font-family:var(--t);font-size:23px;margin:0 0 10px}</style>
+<section id="v-werte" class="w" hidden><h2>Werte</h2>
+ <form id="wf"><h3>Einsatz</h3><div class="vals"><div><label for="w-einsatz">Pro Person in Euro</label><input id="w-einsatz" inputmode="decimal"></div></div>
+ <h3>Was eine Karte kostet, in Cent</h3><div class="vals"><div><label for="w-rot">Rote Karte</label><input id="w-rot" inputmode="numeric"></div><div><label for="w-dame">Dame</label><input id="w-dame" inputmode="numeric"></div><div><label for="w-koenig">König</label><input id="w-koenig" inputmode="numeric"></div></div>
+ <h3>Was es beim Anlegen gibt, in Cent</h3><div class="vals"><div><label for="w-p1">1. Platz</label><input id="w-p1" inputmode="numeric"></div><div><label for="w-p2">2. Platz</label><input id="w-p2" inputmode="numeric"></div><div><label for="w-p3">3. Platz</label><input id="w-p3" inputmode="numeric"></div></div>
+ <h3>Karten im Spiel</h3><div class="vals"><div><label for="w-nrot">Rote Karten</label><input id="w-nrot" inputmode="numeric"></div><div><label for="w-ndame">Damen</label><input id="w-ndame" inputmode="numeric"></div></div>
+ <h3>Wann gibt der Nächste?</h3><div class="f" style="max-width:none"><select id="w-wechsel" aria-label="Wann gibt der Nächste?" style="width:100%"><option value="spiel">Nach jedem Teil (Rote, Damen, König, Anlegen)</option><option value="runde">Erst nach dem Anlegen</option></select></div>
+ <p id="wsum" role="status" style="font-weight:600"></p><button class="go edit">Werte speichern</button><p class="dim" style="margin-top:14px">Die Werte gelten für neue und gerade laufende Abende. Abgeschlossene Abende bleiben, wie sie sind.</p></form>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;gap:6px;padding:8px 12px;z-index:5}nav button{flex:1;padding:8px 4px;max-width:200px;border:0}nav button[aria-current=page]{background:var(--ink);color:var(--bg)}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;z-index:6}
+</style>
+<nav aria-label="Bereiche"><button data-t="bilanz">Bilanz</button><button data-t="abende">Abende</button><button data-t="spieler">Spieler</button><button data-t="werte">Werte</button></nav>
+
+<style>
+#login{position:fixed;inset:0;z-index:9;background:var(--hero);color:#fff;overflow:auto;display:grid;place-items:center;padding:24px}
+#login form{width:100%;max-width:340px;text-align:center}#login svg{width:150px;margin-bottom:22px}#login h1{font-size:36px;margin-bottom:18px}#login label{text-align:left}
+#login input{background:#fff;color:#171113;border:0;margin-bottom:12px}#login button{width:100%}#lerr{margin:14px 0 0;min-height:24px;font-weight:600}
+</style>
+<div id="login" hidden><form id="lform"><svg viewBox="0 0 200 280" aria-hidden="true"><use href="#card-g"/></svg><h1>Schwarze Sau Kasse</h1>
+<label for="lpw">Gruppenpasswort</label><input type="password" id="lpw" autocomplete="current-password" required><button class="go" id="lgo">Öffnen</button><p id="lerr" role="alert"></p></form></div>
+<script>window.claude={use:n=>n==='db'?new Promise(r=>window.dbReady=r):Promise.resolve(null)}</script>
+<div id="toast" role="status" hidden></div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date;return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const eur=c=>(c>0?'+':c<0?'−':'')+(Math.abs(c)/100).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+'\u00a0€';
+const abs=c=>eur(Math.abs(c)).replace('+',''),mon=c=>`<span class="num ${c<0?'neg':''}">${eur(c)}</span>`;
+const day=(s,o={weekday:'short',day:'numeric',month:'long'})=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c).toLocaleDateString('de-DE',o)};
+const MODES={karten:['Jede Runde','Ihr tragt nacheinander rote Karten, Damen, König und Anlegen ein. Die App rechnet.'],euro:['Nur das Ergebnis','Ihr tragt nur ein, wer am Ende wie viel gewonnen oder verloren hat. Praktisch zum Nachtragen.']};
+const OLD={diff:'Differenz',topf:'Topf'},KINDS={rot:['Rote','Rote Karten'],dame:['Damen','Damen'],koenig:['König','Wer hat den König bekommen?'],anlegen:['Anlegen','Anlegen: der Reihe nach antippen']},KS=Object.keys(KINDS);
+const DEF={einsatz:150,rot:5,dame:10,koenig:40,p1:60,p2:40,p3:20,nrot:8,ndame:4,wechsel:'spiel'};let W={...DEF};
+/* Was ein eingetragener Teil jedem bringt oder kostet */
+const part=(x,p,w)=>{const n=+x.p[p]||0;return x.k==='anlegen'?(n?w['p'+n]||0:0):n?-n*w[x.k]:0};
+let S={tab:'bilanz',year:today().slice(0,4),sel:null,game:null,neu:null,ent:{},rid:null,step:null,cnt:{},ren:null,pname:''};
+let me=null;try{me=localStorage.getItem('sau-ich')}catch{}
+let db=null,P=new Map,G=[],okP=false,okG=false,key='',force=false,busy=false;
+const name=i=>P.get(i)?.name??'Unbekannt';
+
+/* Rechnen: alles in ganzen Cent */
+const rounds=g=>Object.entries(g.rounds||{}).filter(r=>r[1]).sort((a,b)=>a[1].at-b[1].at);
+const points=g=>{const t={};for(const p of g.players)t[p]=0;for(const[,r]of rounds(g))for(const p of g.players)t[p]+=+r.p[p]||0;return t};
+const result=g=>{const out={};if(g.mode==='euro'){for(const p of g.players)out[p]=+g.euro?.[p]||0;return out}
+ if(g.mode==='karten'){for(const p of g.players)out[p]=rounds(g).reduce((a,[,x])=>a+part(x,p,g.w),0);return out}
+ const t=points(g),n=g.players.length,c=g.cents;
+ if(!rounds(g).length){for(const p of g.players)out[p]=0;return out}
+ if(g.mode==='diff'){const s=g.players.reduce((a,p)=>a+t[p],0);for(const p of g.players)out[p]=c*(s-n*t[p]);return out}
+ const lo=Math.min(...g.players.map(p=>t[p])),win=g.players.filter(p=>t[p]===lo);let pot=0;
+ for(const p of g.players){const x=Math.max(0,t[p])*c;out[p]=-x;pot+=x}
+ win.forEach((p,i)=>out[p]+=Math.floor(pot/win.length)+(i<pot%win.length?1:0));return out};
+const pays=b=>{const a=Object.entries(b).map(([p,c])=>({p,c})),out=[];for(;;){a.sort((x,y)=>x.c-y.c);const d=a[0],w=a.at(-1);if(!d||d.c>=0||w.c<=0)return out;const x=Math.min(-d.c,w.c);out.push([d.p,w.p,x]);d.c+=x;w.c-=x}};
+const paysHtml=b=>pays(b).map(([a,c,x])=>`<li><span>${esc(name(a))} zahlt an ${esc(name(c))}</span><span class="num" style="font-size:20px">${abs(x)}</span></li>`).join('')||'<li>Niemand schuldet etwas.</li>';
+const done=()=>G.filter(g=>g.done&&(S.year==='alle'||g.date.slice(0,4)===S.year)).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at);
+const totals=()=>{const t={};for(const g of done())for(const[p,c]of Object.entries(result(g)))t[p]=(t[p]||0)+c;return t};
+
+/* Meldungen und Speichern */
+let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4500)};
+const write=async f=>{if(!db){toast('Noch keine Verbindung. Bitte gleich noch mal versuchen.');return false}if(busy)return false;busy=true;try{await f();return true}catch(e){
+ toast(e?.code==='not-found'?'Nicht gespeichert. Der Abend oder Spieler wurde vielleicht gerade gelöscht.':e?.code==='permission-denied'?'Kein Zugriff. Bitte die Firestore-Regeln in Firebase prüfen.':e?.code==='resource-exhausted'?'Das kostenlose Tageslimit ist erreicht. Morgen geht es weiter.':'Nicht gespeichert. Bitte noch mal versuchen.');return false}finally{busy=false}};
+const twice=(b,f)=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.o;f()}else{b.dataset.o=b.textContent;b.dataset.sure=1;b.textContent='Wirklich löschen?';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent=b.dataset.o}},4000)}};
+const go=(t,g)=>{S.tab=t;if(g!==undefined){S.game=g;S.ent={};S.cnt={};S.step=S.rid=null;key=''}render();scrollTo(0,0)};
+
+/* Bilanz */
+const draw=()=>{const s=$('chart');if(s.hidden)return;const W=s.clientWidth,H=150,who=S.sel||me,gs=done().filter(g=>g.players.includes(who));if(!W||!gs.length)return;
+ const T=d=>{const[a,b,c]=d.split('-').map(Number);return Date.UTC(a,b-1,c)};let a,z;
+ if(S.year==='alle'){a=T(gs[0].date.slice(0,4)+'-01-01');z=T(gs.at(-1).date.slice(0,4)+'-12-31')}else{a=T(S.year+'-01-01');z=T(S.year+'-12-31')}
+ let c=0;const v=[[a,0],...gs.map(g=>[T(g.date),c+=result(g)[who]])],hi=Math.max(0,...v.map(x=>x[1])),lo=Math.min(0,...v.map(x=>x[1])),r=hi-lo||1;
+ const L=62,X=t=>L+(t-a)/(z-a)*(W-L-10),Y=q=>12+(hi-q)/r*(H-46);
+ let o=`<line x1="${L}" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#fff" opacity=".55"/><text x="0" y="${Y(0)+5}">0 €</text>`;
+ const lab=q=>Math.abs(Y(q)-Y(0))>18?`<text x="0" y="${Y(q)+5}">${eur(q).replace(/,\d\d/,'')}</text>`:'';o+=lab(hi)+lab(lo);
+ if(S.year==='alle')for(let y=+gs[0].date.slice(0,4),e=+gs.at(-1).date.slice(0,4),k=Math.ceil((e-y+1)/6);y<=e;y+=k)o+=`<text x="${X(Date.UTC(y,0,1))}" y="${H-4}">${y}</text>`;
+ else['Jan','Apr','Jul','Okt'].forEach((m,i)=>o+=`<text x="${X(Date.UTC(+S.year,i*3,1))}" y="${H-4}">${m}</text>`);
+ let d=`M${X(a)} ${Y(0)}`;for(const[t,q]of v.slice(1))d+=`L${X(t)} ${Y(q)}`;
+ o+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+v.slice(1).map(([t,q],i,l)=>`<circle cx="${X(t)}" cy="${Y(q)}" r="${i===l.length-1?6:l.length>40?0:3.5}" fill="${i===l.length-1?'#ffc83a':'#fff'}"/>`).join('');
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<g fill="#fff" font-size="13" font-family="Barlow,sans-serif">${o}</g>`};
+const bilanz=()=>{const ys=[...new Set([today().slice(0,4),...G.map(g=>g.date.slice(0,4))])].sort().reverse(),yh=ys.map(y=>`<option>${esc(y)}</option>`).join('')+'<option value="alle">Alle Jahre</option>';
+ if($('year').dataset.h!==yh){$('year').innerHTML=yh;$('year').dataset.h=yh}$('year').value=S.year;
+ const ready=okP&&okG;if(!ready)return;
+ if(me&&!P.has(me))me=null;const gs=done(),t=totals(),who=S.sel&&P.has(S.sel)?S.sel:me,mine=gs.filter(g=>g.players.includes(who)),yr=S.year==='alle'?'insgesamt':S.year;
+ $('who').textContent=who?(who===me?'Deine Bilanz ':'Bilanz von '+name(who)+' ')+yr:'Jahresbilanz '+yr;$('sum').textContent=eur(t[who]||0);$('sum').hidden=!who;
+ const act=[...P].filter(([,p])=>!p.weg);
+ $('say').textContent=!P.size?'Legt zuerst eure Runde an, dann den ersten Abend.':!who?'Wer bist du?':!mine.length?'Noch kein abgeschlossener Abend.':(t[who]>0?'Schwarze Zahlen':t[who]<0?'Rote Zahlen':'Genau bei null')+` nach ${mine.length} ${mine.length===1?'Abend':'Abenden'}.`;
+ $('pick').innerHTML=who?(S.sel&&me&&S.sel!==me?'<button data-sel="">Zurück zu mir</button>':''):act.map(([i,p])=>`<button data-me="${esc(i)}">${esc(p.name)}</button>`).join('');
+ const has=!!mine.length;$('chart').toggleAttribute('hidden',!has);$('facts').hidden=!has;
+ if(has){const rs=mine.map(g=>result(g)[who]);$('facts').innerHTML=[['Abende im Plus',rs.filter(x=>x>0).length+' von '+rs.length],['Bester Abend',eur(Math.max(...rs))],['Schlechtester Abend',eur(Math.min(...rs))],['Schnitt pro Abend',eur(Math.round(rs.reduce((a,b)=>a+b)/rs.length))]].map(([a,b])=>`<div><dt>${a}</dt><dd class="num">${b}</dd></div>`).join('');draw()}
+ const l=Object.entries(t).sort((a,b)=>b[1]-a[1]),mx=Math.max(1,...l.map(x=>Math.abs(x[1])));
+ $('ranks').innerHTML=l.map(([p,c])=>{const w=Math.abs(c)/mx*50;return`<button class="rank" data-sel="${esc(p)}" aria-pressed="${p===who}"><span class="nm">${esc(name(p))}</span><span class="bar"><i class="${c<0?'n':''}" style="width:${w}%;${c<0?'right':'left'}:50%"></i></span>${mon(c)}</button>`}).join('')||'<p class="dim">Sobald ihr einen Abend abschließt, steht hier, wer vorne liegt.</p>';
+ $('settle').hidden=!l.length;$('ypays').innerHTML=paysHtml(t)};
+
+/* Abende */
+const abende=()=>{if(!okG||!okP)return;const l=[...G.filter(g=>!g.done).sort((a,b)=>b.at-a.at),...done().reverse()];
+ $('eves').innerHTML=l.map(g=>{const r=result(g);return`<button class="eve" data-g="${esc(g.id)}"><b>${esc(day(g.date,{weekday:'short',day:'numeric',month:'long',year:'numeric'}))}${g.done?'':'<span class="live">läuft</span>'}</b>${g.players.slice().sort((a,b)=>r[b]-r[a]).map(p=>`<span>${esc(name(p))} ${mon(r[p])}</span>`).join('')}</button>`}).join('')||'<p class="dim">Hier sammeln sich eure Spielabende.</p>'};
+
+/* Neuer Abend */
+const openNew=()=>{if(!S.neu){const l=G.filter(g=>g.mode==='karten').sort((a,b)=>b.at-a.at)[0]||G.slice().sort((a,b)=>b.at-a.at)[0];S.neu={date:today(),players:l?l.players.filter(p=>P.has(p)&&!P.get(p).weg):[],mode:'karten',eins:show(W.einsatz,true),first:null,name:''}}else if(!S.neu.touched)S.neu.date=today();fillNew();go('neu')};
+const fillNew=()=>{const n=S.neu;if(!n)return;$('date').value=n.date;$('eins').value=n.eins;$('qname').value=n.name};
+const neu=()=>{const n=S.neu;if(!n)return;if(!n.players.includes(n.first))n.first=n.players[0]??null;
+ $('npl').innerHTML=[...P].filter(([,p])=>!p.weg).map(([i,p])=>{const k=n.players.indexOf(i);return`<button type="button" data-p="${esc(i)}" aria-pressed="${k>=0}">${k>=0?`<i>${k+1}</i>`:''}${esc(p.name)}</button>`}).join('')||'<span class="dim">Noch niemand angelegt.</span>';
+ $('first').innerHTML=n.players.map(i=>`<button type="button" data-f="${esc(i)}" aria-pressed="${n.first===i}">${esc(name(i))}</button>`).join('')||'<span class="dim">Wählt zuerst die Mitspieler.</span>';
+ $('nw').textContent=`Rote ${W.rot} ct, Dame ${W.dame} ct, König ${W.koenig} ct, Anlegen ${W.p1}/${W.p2}/${W.p3} ct. Ändern könnt ihr das unter „Werte“.`;
+ $('modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button type="button" data-m="${k}" aria-pressed="${n.mode===k}">${m[0]}</button>`).join('');$('mhelp').textContent=MODES[n.mode][1];$('stake').hidden=n.mode==='euro'};
+const addPlayer=async nm=>{nm=nm.trim();if(!nm)return null;if([...P.values()].some(p=>p.name.toLowerCase()===nm.toLowerCase())){toast(nm+' gibt es schon.');return null}
+ const ref=db?.collection('players').doc();return await write(()=>ref.set({name:nm,at:Date.now()}))?ref.id:null};
+
+/* Spielabend */
+const cur=()=>G.find(g=>g.id===S.game);
+const parse=(s,e)=>{s=String(s??'').trim().replace('−','-').replace(',','.');if(!s||s==='-')return null;if(!(e?/^-?\d*\.?\d{0,2}$/:/^-?\d+$/).test(s))return NaN;return e?Math.round(+s*100):+s};
+const show=(c,e)=>e?(c/100).toFixed(2).replace('.',','):String(c);
+const state=g=>{const v=g.players.map(p=>parse(S.ent[p],true)),s=v.reduce((a,b)=>a+(b||0),0);return{v,bad:v.some(Number.isNaN),empty:v.every(x=>x===null),s,ok:s===0}};
+const check=()=>{const g=cur();if(!g)return;const q=state(g);$('left').textContent=q.bad?'Bitte nur Zahlen eintragen.':q.empty||q.ok?'':`Gewinne und Verluste gehen nicht auf: ${abs(q.s)} zu ${q.s>0?'viel gewonnen':'viel verloren'}.`;$('left').className=q.ok?'':'neg'};
+const dealer=(g,plus=0)=>{const r=rounds(g),c=g.w.wechsel==='runde'?r.filter(x=>x[1].k==='anlegen').length:r.length;return g.players[((g.geber||0)+(g.shift||0)+c+plus)%g.players.length]};
+const kind=g=>{if(S.rid&&g.rounds?.[S.rid])return g.rounds[S.rid].k;if(S.step)return S.step;const l=rounds(g).at(-1);return l?KS[(KS.indexOf(l[1].k)+1)%4]:'rot'};
+const need=(g,k)=>k==='koenig'?1:k==='anlegen'?Math.min(3,g.players.length):g.w['n'+k];
+const used=(g,k)=>k==='anlegen'?g.players.filter(p=>S.cnt[p]).length:g.players.reduce((a,p)=>a+(S.cnt[p]||0),0);
+const kpad=g=>{const k=kind(g),n=need(g,k),u=used(g,k),free=n-u,x={k,p:S.cnt};
+ $('steps').innerHTML=KS.map(i=>`<button data-k="${i}" aria-pressed="${i===k}" ${S.rid?'disabled':''}>${KINDS[i][0]}</button>`).join('');$('kt').textContent=(S.rid?'Ändern: ':'')+KINDS[k][1];
+ const f=document.activeElement?.dataset?.q;
+ $('kin').innerHTML=g.players.map((p,i)=>{const c=S.cnt[p]||0,m=part(x,p,g.w),nm=esc(name(p));
+  if(k==='koenig'||k==='anlegen')return`<button class="who" data-q="t${i}" aria-pressed="${!!c}"><span class="nm">${nm}</span><span class="num">${c?(k==='anlegen'?c+'. Platz ':'')+eur(m):''}</span></button>`;
+  return`<div class="cnt"><div class="nm">${nm}<small class="${m?'neg':''}">${m?eur(m):''}</small></div><button data-q="m${i}" aria-label="${nm}: eine weniger" ${c?'':'disabled'}>−</button><span class="num">${c}</span><button data-q="p${i}" aria-label="${nm}: eine mehr" ${free>0?'':'disabled'}>+</button><button data-q="r${i}" aria-label="${nm}: alle übrigen" ${free>0?'':'disabled'}>Rest</button></div>`}).join('');
+ if(f)$('kin').querySelector(`[data-q="${f}"]`)?.focus();
+ $('kleft').textContent=k==='koenig'?'':k==='anlegen'?(free?`Wer wurde ${u+1}.?`:'Alle Plätze vergeben.'):free>0?`Noch ${free} von ${n} zu verteilen.`:free<0?`${-free} zu viel verteilt.`:`Alle ${n} verteilt.`;
+ $('ksave').textContent=S.rid?'Änderung speichern':'Speichern';$('ksave').disabled=free!==0;$('kcancel').hidden=$('kdel').hidden=!S.rid};
+const spiel=()=>{const g=cur();if(!g){if(okG&&S.tab==='spiel')go('abende',null);return}
+ const e=g.mode==='euro',K=g.mode==='karten',rs=rounds(g),r=result(g),live=K&&!g.done;
+ if(S.rid&&!g.rounds?.[S.rid]){S.rid=null;S.cnt={}}
+ $('gt').textContent=day(g.date,{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('gs').textContent=K?'Einsatz '+abs(g.einsatz)+' pro Person':e?MODES.euro[0]:OLD[g.mode];
+ $('deal').hidden=$('kpad').hidden=$('stand').hidden=!live;$('pad').hidden=!e||!!g.done;
+ if(live){$('dn').textContent=name(dealer(g));$('dx').textContent='danach '+name(dealer(g,1));kpad(g);
+  $('stand').innerHTML='<h2 style="font-size:25px">Stand</h2>'+g.players.map(p=>{const h=g.einsatz+r[p];return`<div class="res"><span>${esc(name(p))}<small>${h<=0?'Einsatz aufgebraucht':'hat noch '+abs(h)}</small></span>${mon(r[p])}</div>`}).join('')}
+ const k=[g.id,g.done,e,...g.players.map(name)].join('|');
+ if(k!==key){key=k;$('ents').innerHTML=!e?'':g.players.map((p,i)=>`<div class="ent"><label for="v${i}" class="nm" style="margin:0">${esc(name(p))}</label><button type="button" data-sg="${i}" aria-label="Vorzeichen wechseln">+/−</button><input id="v${i}" data-i="${i}" inputmode="decimal" autocomplete="off" placeholder="0" value="${esc(S.ent[p]??'')}"><button type="button" data-rest="${i}">Rest</button></div>`).join('')}
+ $('pt').textContent='Gewinn (+) und Verlust (−) in Euro';$('save').textContent='Abend speichern';check();
+ const pot=-g.players.reduce((a,p)=>a+r[p],0);
+ $('gres').innerHTML=g.done?g.players.slice().sort((a,b)=>r[b]-r[a]).map(p=>`<div class="res"><span>${esc(name(p))}</span>${mon(r[p])}</div>`).join('')+(K&&pot?`<p style="margin-top:12px">${pot>0?'Im Topf übrig: ':'Im Topf fehlen: '}${abs(pot)}</p>`:'')+`<h2 style="font-size:25px;margin-top:26px">Wer zahlt wem?</h2><ul class="pays">${paysHtml(r)}</ul>`:'';
+ const head=`<thead><tr><th>${K?'Verlauf':'Runde'}</th>${g.players.map(p=>`<th>${esc(name(p))}</th>`).join('')}</tr></thead>`;let no=1;
+ $('gtab').innerHTML=e||!rs.length?'':`<table>${head}<tbody>${K?rs.map(([i,x])=>{const l=no+'. '+KINDS[x.k][0];if(x.k==='anlegen')no++;return`<tr><td style="white-space:nowrap">${g.done?l:`<button data-r="${esc(i)}" aria-label="${l} ändern">${l}</button>`}</td>${g.players.map(p=>{const m=part(x,p,g.w);return`<td class="${m<0?'neg':''}">${m?eur(m).replace(/\s€/,''):'0'}</td>`}).join('')}</tr>`}).reverse().join(''):rs.map(([,x],n)=>`<tr><td>${n+1}</td>${g.players.map(p=>`<td>${esc(x.p[p]??0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ $('fin').hidden=g.done||e||!rs.length;$('reopen').hidden=!g.done||!(K||e)};
+
+/* Werte */
+const WE=['rot','dame','koenig','p1','p2','p3','nrot','ndame'];
+const fillW=w=>{for(const k of WE)$('w-'+k).value=w[k];$('w-einsatz').value=typeof w.einsatz==='number'?show(w.einsatz,true):w.einsatz;$('w-wechsel').value=w.wechsel};
+const readW=()=>{const w={wechsel:$('w-wechsel').value,einsatz:parse($('w-einsatz').value,true)};for(const k of WE)w[k]=parse($('w-'+k).value||'0');return Object.values(w).some(x=>typeof x==='number'&&!(x>=0))||w.einsatz===null?null:w};
+const werte=()=>{if(!S.w)fillW(W);const w=readW();if(!w){$('wsum').className='neg';$('wsum').textContent='Bitte überall Zahlen ab 0 eintragen.';return}
+ const a=w.nrot*w.rot+w.ndame*w.dame+w.koenig,b=w.p1+w.p2+w.p3;$('wsum').className=a===b?'':'neg';
+ $('wsum').textContent=a===b?`Geht auf: Die Karten kosten zusammen ${abs(a)} pro Runde, beim Anlegen gibt es ${abs(b)}.`:`Geht nicht auf: Die Karten kosten zusammen ${abs(a)} pro Runde, beim Anlegen gibt es ${abs(b)}. ${a>b?abs(a-b)+' bleiben jede Runde übrig.':abs(b-a)+' fehlen jede Runde.'}`};
+
+/* Spieler */
+const spieler=()=>{if(!okP)return;$('plab').textContent=S.ren?name(S.ren)+' umbenennen':'Neuer Name';$('pbtn').textContent=S.ren?'Speichern':'Hinzufügen';$('prc').hidden=!S.ren;
+ $('pls').innerHTML=[...P].map(([i,p])=>{const u=G.some(g=>g.players.includes(i));return`<div class="pl" data-i="${esc(i)}"><b>${esc(p.name)}${i===me?' (du)':''}${p.weg?' <span class="dim" style="font-size:15px;font-weight:400">ausgeblendet</span>':''}</b>${i===me?'':'<button data-a="me">Das bin ich</button>'}<button class="edit" data-a="ren">Umbenennen</button><button class="edit" data-a="${u?'weg':'del'}">${u?p.weg?'Einblenden':'Ausblenden':'Löschen'}</button></div>`}).join('')||'<p class="dim">Tragt hier alle ein, die mitspielen.</p>'};
+
+const VIEWS={bilanz,abende,neu,spiel,spieler,werte};
+const render=()=>{for(const k in VIEWS)$('v-'+k).hidden=k!==S.tab;$('hero').hidden=['neu','spiel','werte'].includes(S.tab);
+ for(const b of document.querySelectorAll('nav button'))b.dataset.t===(S.tab==='spiel'||S.tab==='neu'?'abende':S.tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');bilanz();if(S.tab!=='bilanz')VIEWS[S.tab]()};
+
+/* Bedienung */
+const setMe=i=>{me=i;S.sel=null;try{localStorage.setItem('sau-ich',i)}catch{}render()};
+document.querySelector('nav').onclick=e=>{const t=e.target.dataset.t;if(t)go(t)};
+$('new1').onclick=$('new2').onclick=openNew;$('ncancel').onclick=()=>{S.neu=null;go('abende')};$('back').onclick=()=>go('abende',null);
+$('year').onchange=e=>{S.year=e.target.value;render()};
+$('pick').onclick=e=>{const d=e.target.dataset;if(d.me)setMe(d.me);else if('sel'in d){S.sel=null;render()}};
+$('ranks').onclick=e=>{const b=e.target.closest('[data-sel]');if(b){S.sel=b.dataset.sel;render();scrollTo(0,0)}};
+$('eves').onclick=e=>{const b=e.target.closest('[data-g]');if(b)go('spiel',b.dataset.g)};
+$('copy').onclick=async()=>{const l=Object.entries(totals()).sort((a,b)=>b[1]-a[1]),s=`Schwarze Sau ${S.year==='alle'?'insgesamt':S.year}\n`+l.map(([p,c],i)=>`${i+1}. ${name(p)}: ${eur(c)}`).join('\n');try{await navigator.clipboard.writeText(s);toast('Kopiert.')}catch{toast('Kopieren wurde vom Browser blockiert.')}};
+$('date').oninput=e=>{S.neu.date=e.target.value;S.neu.touched=1};$('eins').oninput=e=>S.neu.eins=e.target.value;$('first').onclick=e=>{const f=e.target.dataset.f;if(f){S.neu.first=f;neu()}};$('qname').oninput=e=>S.neu.name=e.target.value;
+$('npl').onclick=e=>{const p=e.target.closest('[data-p]')?.dataset.p;if(!p)return;const a=S.neu.players,i=a.indexOf(p);i<0?a.push(p):a.splice(i,1);neu()};
+$('modes').onclick=e=>{const m=e.target.dataset.m;if(m){S.neu.mode=m;neu()}};
+$('qadd').onsubmit=async e=>{e.preventDefault();const id=await addPlayer($('qname').value);if(id&&S.neu){S.neu.players.push(id);S.neu.name=$('qname').value='';neu()}};
+$('start').onclick=async()=>{const n=S.neu,K=n.mode==='karten',c=parse(n.eins,true);if(!/^\d{4}-\d\d-\d\d$/.test(n.date))return toast('Bitte ein Datum wählen.');if(n.players.length<(K?3:2))return toast(K?'Wählt mindestens drei Mitspieler.':'Wählt mindestens zwei Mitspieler.');
+ if(K&&!(c>=0&&c!==null))return toast('Bitte einen Einsatz in Euro eintragen, zum Beispiel 1,50.');
+ const ref=db?.collection('games').doc();if(await write(()=>ref.set({date:n.date,at:Date.now(),players:[...n.players],mode:n.mode,einsatz:c||0,geber:Math.max(0,n.players.indexOf(n.first)),shift:0,w:{...W},rounds:{},euro:{},done:false}))){S.neu=null;if(!G.some(g=>g.id===ref.id))await new Promise(r=>setTimeout(r,400));go('spiel',ref.id)}};
+const setV=(i,s)=>{S.ent[cur().players[i]]=s;$('v'+i).value=s};
+$('ents').oninput=e=>{S.ent[cur().players[e.target.dataset.i]]=e.target.value;check()};
+$('ents').onclick=e=>{const d=e.target.dataset,g=cur();if(d.sg){const s=$('v'+d.sg).value.trim();setV(d.sg,/^[-−]/.test(s)?s.slice(1):'-'+s);$('v'+d.sg).focus()}
+ if(d.rest){const q=state(g);if(!q.bad)setV(d.rest,show((q.v[d.rest]||0)-q.s,true))}check()};
+$('pad').onsubmit=async e=>{e.preventDefault();const g=cur(),q=state(g);if(q.bad)return check();if(q.empty)return toast('Trag zuerst etwas ein.');if(!q.ok)return toast('Gewinne und Verluste müssen zusammen null ergeben.');const o={};g.players.forEach((p,i)=>o[p]=q.v[i]||0);
+ if(await write(()=>db.doc('games/'+g.id).update({euro:o,done:true}))){S.year=g.date.slice(0,4);S.ent={};render()}};
+const clearK=()=>{S.cnt={};S.step=S.rid=null;spiel()};
+$('steps').onclick=e=>{const k=e.target.dataset.k;if(k){S.step=k;S.cnt={};spiel()}};
+$('kin').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q)return;const g=cur(),k=kind(g),p=g.players[q.slice(1)],c=S.cnt,free=need(g,k)-used(g,k);
+ if(q[0]==='p')c[p]=(c[p]||0)+1;if(q[0]==='m')c[p]--;if(q[0]==='r')c[p]=(c[p]||0)+free;
+ if(q[0]==='t'){if(k==='koenig')S.cnt={[p]:1};else if(c[p]){const o=c[p];for(const i of g.players)if(c[i]>=o)c[i]=0}else if(free>0)c[p]=used(g,k)+1}
+ kpad(g)};
+$('ksave').onclick=async()=>{const g=cur(),k=kind(g),neuer=!S.rid,o={};for(const p of g.players)o[p]=S.cnt[p]||0;
+ const id=S.rid||'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(await write(()=>db.doc('games/'+g.id).update({rounds:{[id]:{at:g.rounds?.[id]?.at||Date.now(),k,p:o}}}))){clearK();const h=cur();toast(neuer&&h?`Gespeichert. ${name(dealer(h))} gibt.`:'Geändert.')}};
+$('kcancel').onclick=clearK;$('kdel').onclick=e=>{const id=S.rid;twice(e.target,async()=>{if(await write(()=>db.doc('games/'+S.game).update({rounds:{[id]:null}})))clearK()})};
+$('dnext').onclick=()=>{const g=cur();write(()=>db.doc('games/'+g.id).update({shift:((g.shift||0)+1)%g.players.length}))};
+$('gtab').onclick=e=>{const r=e.target.dataset.r,g=cur();if(!r||document.body.classList.contains('ro'))return;S.rid=r;S.step=null;S.cnt={...g.rounds[r].p};spiel();$('kpad').scrollIntoView({block:'start'})};
+$('wf').oninput=()=>{S.w={wechsel:$('w-wechsel').value,einsatz:$('w-einsatz').value};for(const k of WE)S.w[k]=$('w-'+k).value;werte()};
+$('wf').onsubmit=async e=>{e.preventDefault();const w=readW();if(!w)return toast('Bitte überall Zahlen ab 0 eintragen.');
+ if(await write(async()=>{await db.doc('games/werte').set(w);for(const g of G.filter(g=>g.mode==='karten'&&!g.done))await db.doc('games/'+g.id).update({w})})){W=w;S.w=null;render();toast('Werte gespeichert.')}};
+$('fin').onclick=async()=>{const g=cur();if(Object.values(S.cnt).some(x=>x))return toast('Der angefangene Eintrag ist noch nicht gespeichert.');if(await write(()=>db.doc('games/'+g.id).update({done:true}))){S.year=g.date.slice(0,4);render();scrollTo(0,0)}};
+$('reopen').onclick=async()=>{const g=cur();if(await write(()=>db.doc('games/'+g.id).update({done:false}))){S.ent={};if(g.mode==='euro')for(const p of g.players)S.ent[p]=show(+g.euro?.[p]||0,true);key='';spiel()}};
+$('gdel').onclick=e=>twice(e.target,async()=>{if(await write(()=>db.doc('games/'+S.game).delete())){go('abende',null);toast('Abend gelöscht.')}});
+$('pname').oninput=e=>S.pname=e.target.value;$('prc').onclick=()=>{S.ren=null;S.pname=$('pname').value='';spieler()};
+$('padd').onsubmit=async e=>{e.preventDefault();const v=$('pname').value.trim();if(!v)return;const ok=S.ren?await write(()=>db.doc('players/'+S.ren).update({name:v})):await addPlayer(v);if(ok){S.ren=null;S.pname=$('pname').value='';spieler()}};
+$('pls').onclick=e=>{const a=e.target.dataset.a,i=e.target.closest('.pl')?.dataset.i;if(!a)return;if(a==='me')setMe(i);if(a==='ren'){S.ren=i;S.pname=$('pname').value=name(i);spieler();$('pname').focus()}
+ if(a==='weg')write(()=>db.doc('players/'+i).update({weg:!P.get(i).weg}));if(a==='del')twice(e.target,()=>write(()=>db.doc('players/'+i).delete()))};
+new ResizeObserver(draw).observe($('chart'));
+
+/* Start */
+const boot=async d=>{if(d?.tab)S={...S,...d};if(S.neu&&S.neu.eins===undefined){S.neu=null;if(S.tab==='neu')S.tab='abende'}if(S.w)fillW(S.w);fillNew();$('pname').value=S.pname;render();
+ db=await window.claude?.use?.('db')??null;if(!db){$('say').textContent='Die Datenbank ist nicht erreichbar. Bitte die Seite neu laden.';document.body.classList.add('ro');return}
+ let slow=setTimeout(()=>{$('say').textContent='Die Daten sind gerade nicht erreichbar. Ich versuche es weiter.'},10000);
+ const err=e=>{clearTimeout(slow);const m=e?.code==='permission-denied'?'Kein Zugriff. Bitte die Firestore-Regeln in Firebase prüfen.':'Verbindung verloren. Bitte die Seite neu öffnen.';$('say').textContent=m;toast(m)},live=s=>{if(!s.metadata.fromCache&&okP&&okG)clearTimeout(slow)};
+ db.collection('players').onSnapshot(s=>{P=new Map(s.docs.map(x=>[x.id,x.data()]).sort((a,b)=>a[1].name.localeCompare(b[1].name,'de')));if(P.size||!s.metadata.fromCache)okP=true;live(s);render()},err);
+ db.collection('games').onSnapshot(s=>{const v=s.docs.find(x=>x.id==='werte');if(v)W={...DEF,...v.data()};G=s.docs.filter(x=>x.id!=='werte').map(x=>({...x.data(),id:x.id}));if(G.length||!s.metadata.fromCache)okG=true;live(s);render()},err);
+ const u=await window.claude.use('user');if(u&&await u.can('data.write')===false)document.body.classList.add('ro')};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script>
+<script type="module">
+const V='https://www.gstatic.com/firebasejs/13.5.1/',$=i=>document.getElementById(i);
+const fail=m=>{$('login').hidden=false;$('lpw').disabled=$('lgo').disabled=true;$('lerr').textContent=m};
+try{
+ const {firebaseConfig,gruppe}=await import('./config.js');
+ if(!firebaseConfig?.apiKey||firebaseConfig.apiKey.includes('HIER'))fail('Fast fertig: Trag noch deine Firebase-Daten in config.js ein.');
+ else{
+  const [A,U,F]=await Promise.all(['app','auth','firestore'].map(x=>import(V+'firebase-'+x+'.js')));
+  const app=A.initializeApp(firebaseConfig),auth=U.getAuth(app);
+  const fs=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+  /* Ohne Netz bestätigt Firestore nichts: nach 4 s weitermachen, die Änderung wird später gesendet. */
+  const save=p=>{let late=false;return Promise.race([p.catch(e=>{if(!late)throw e;$('toast').textContent='Eine Änderung wurde nicht übernommen.';$('toast').hidden=false}),new Promise(r=>setTimeout(()=>{late=true;r()},4000))])};
+  /* Verschachtelte Felder einzeln schreiben, damit zwei Handys sich nicht überschreiben. */
+  const flat=d=>{const o={};for(const[k,v]of Object.entries(d))if(v&&typeof v==='object'&&!Array.isArray(v))for(const[a,b]of Object.entries(v))o[k+'.'+a]=b;else o[k]=v;return o};
+  const wrap=x=>({id:x.id,set:d=>save(F.setDoc(x,d)),update:d=>save(F.updateDoc(x,flat(d))),delete:()=>save(F.deleteDoc(x))});
+  const db={doc:p=>wrap(F.doc(fs,p)),collection:c=>({doc:()=>wrap(F.doc(F.collection(fs,c))),onSnapshot:(f,e)=>F.onSnapshot(F.collection(fs,c),{includeMetadataChanges:true},f,e)})};
+  let open=false;
+  U.onAuthStateChanged(auth,u=>{if(u){$('login').hidden=true;$('lpw').value='';if(!open){open=true;window.dbReady(db)}}else if(open)location.reload();else $('login').hidden=false});
+  $('lform').onsubmit=async e=>{e.preventDefault();$('lgo').disabled=true;$('lerr').textContent='';
+   try{await U.signInWithEmailAndPassword(auth,gruppe,$('lpw').value)}catch(x){const c=x.code||'';
+    $('lerr').textContent=/credential|wrong-password|user-not-found/.test(c)?'Das Passwort stimmt nicht.':/too-many/.test(c)?'Zu viele Versuche. Bitte später noch mal.':/network/.test(c)?'Keine Internetverbindung.':/operation-not-allowed|configuration-not-found/.test(c)?'In Firebase ist die Anmeldung per E-Mail/Passwort noch nicht aktiviert.':/api-key/.test(c)?'Der apiKey in config.js stimmt nicht.':'Anmeldung fehlgeschlagen ('+c+').'}
+   $('lgo').disabled=false};
+ }
+}catch(e){console.error(e);fail(navigator.onLine?'config.js fehlt oder enthält einen Tippfehler.':'Keine Internetverbindung.')}
+</script>
+</body></html>
